@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>600x2000x2980 — 3D Model İnceleme</title>
+<meta name="description" content="600x2000x2980 · 3D model, sac kalınlığı ve ölçüler · müşteri kontrolü için">
+<meta property="og:title" content="600x2000x2980 — 3D Model İnceleme">
+<meta property="og:description" content="Sac kalınlığı 1,0 mm · Dış ölçüler 2932 × 601 × 1902 mm">
+<meta property="og:type" content="website">
+
+<style>
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#15181d; --muted:#5d6570; --line:#e2e5ea;
+    --accent:#0b5cad; --accent-soft:#e7f0fa; --warn:#8a5a00; --warn-soft:#fff5e0; --dim:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:14px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .app{display:grid;grid-template-columns:1fr 360px;grid-template-rows:auto 1fr;height:100vh}
+  header{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:10px 18px;
+    background:var(--panel);border-bottom:1px solid var(--line)}
+  header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.1px}
+  header .sub{color:var(--muted);font-size:12.5px}
+  header .spacer{flex:1}
+  .badge{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .lang button{border:1px solid var(--line);background:#fff;padding:4px 9px;cursor:pointer;font-size:12px}
+  .lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+  .lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .viewer{position:relative;min-height:0;overflow:hidden;background:linear-gradient(180deg,#fbfcfd 0%,#e9ecf0 100%)}
+  #c3d{position:absolute;inset:0}
+  .toolbar{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:5;max-width:calc(100% - 24px)}
+  .toolbar .grp{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .toolbar button{border:0;border-right:1px solid var(--line);background:#fff;padding:7px 11px;cursor:pointer;font-size:12.5px;color:var(--ink)}
+  .toolbar .grp button:last-child{border-right:0}
+  .toolbar button:hover{background:#f2f4f7}
+  .toolbar button.on{background:var(--accent);color:#fff}
+  .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);z-index:5;
+    background:rgba(255,255,255,.85);padding:4px 8px;border-radius:6px}
+  .measure-box{position:absolute;right:12px;bottom:10px;z-index:5;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:8px 12px;font-size:12.5px;min-width:190px;display:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .measure-box b{font-size:16px}
+  .measure-box .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:4}
+
+  .dimlabel{font:600 12.5px/1 "Segoe UI",Roboto,Arial,sans-serif;color:var(--dim);background:rgba(255,255,255,.92);
+    padding:3px 6px;border-radius:4px;border:1px solid rgba(192,57,43,.35);white-space:nowrap;pointer-events:none}
+  .mlabel{font:700 12.5px/1 "Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:var(--accent);padding:4px 7px;border-radius:4px;white-space:nowrap;pointer-events:none}
+
+  aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:16px 18px 24px}
+  aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:20px 0 8px;font-weight:650}
+  aside h2:first-child{margin-top:0}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi .k{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi .k.wide{grid-column:1/3}
+  .kpi .k .l{font-size:12px;color:var(--muted)}
+  .kpi .k .v{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  .kpi .k .v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .kpi .k.hl{border-color:var(--accent);background:var(--accent-soft)}
+  .kpi .k.hl .v{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:12px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.part{cursor:pointer}
+  tr.part:hover td{background:#f5f8fc}
+  tr.part.off td{color:#aab0b8}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+  .note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:9px 11px;font-size:12.5px;margin-top:10px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .dl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px;border:1px solid var(--accent);color:var(--accent);background:#fff}
+  .btn.pri{background:var(--accent);color:#fff}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+
+  @media (max-width: 860px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto}
+    header{grid-column:1}
+    header .sub{display:none}
+    aside{border-left:0;border-top:1px solid var(--line)}
+    .hint{display:none}
+  }
+  @media print{
+    .toolbar,.hint,.lang{display:none}
+    .app{display:block;height:auto}
+    .viewer{height:60vh}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>600x2000x2980</h1>
+      <div class="sub"><span data-tr="3D model · müşteri kontrolü / onay için" data-en="3D model · for customer review / approval"></span> · <span data-tr="Tarih" data-en="Date"></span> 07.12.2026</div>
+    </div>
+    <span class="badge" data-tr="Onay bekliyor" data-en="Awaiting approval"></span>
+    <div class="spacer"></div>
+    <div class="lang"><button id="lang-tr" class="on">TR</button><button id="lang-en">EN</button></div>
+  </header>
+
+  <div class="viewer" id="viewer">
+    <div id="c3d"></div>
+    <div class="loading" id="loading" data-tr="Model yükleniyor…" data-en="Loading model…"></div>
+    <div class="toolbar">
+      <div class="grp">
+        <button data-view="iso" data-tr="İzometrik" data-en="Isometric"></button>
+        <button data-view="front" data-tr="Ön" data-en="Front"></button>
+        <button data-view="top" data-tr="Üst" data-en="Top"></button>
+        <button data-view="right" data-tr="Sağ" data-en="Right"></button>
+      </div>
+      <div class="grp">
+        <button id="t-dims" class="on" data-tr="Ölçüler" data-en="Dimensions"></button>
+        <button id="t-edges" class="on" data-tr="Kenarlar" data-en="Edges"></button>
+        <button id="t-measure" data-tr="Ölçüm aracı" data-en="Measure"></button>
+      </div>
+    </div>
+    <div class="hint" id="hint" data-tr="Döndür: sol tık · Kaydır: sağ tık · Yakınlaştır: tekerlek" data-en="Rotate: left drag · Pan: right drag · Zoom: wheel"></div>
+    <div class="measure-box" id="mbox"></div>
+  </div>
+
+  <aside>
+    <h2 data-tr="Özet" data-en="Summary"></h2>
+    <div class="kpi">
+      <div class="k hl wide"><div class="l" data-tr="Sac kalınlığı" data-en="Sheet thickness"></div><div class="v">1,0<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Uzunluk (X)" data-en="Length (X)"></div><div class="v">2932<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Yükseklik (Z)" data-en="Height (Z)"></div><div class="v">1902<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Derinlik (Y)" data-en="Depth (Y)"></div><div class="v">601<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="İç büküm yarıçapı" data-en="Inside bend radius"></div><div class="v">R1<small>mm</small></div></div>
+    </div>
+    
+
+    <h2 data-tr="Parçalar" data-en="Parts"></h2>
+    <table>
+      <thead><tr><th data-tr="Parça" data-en="Part"></th><th class="num">X</th><th class="num">Y</th><th class="num">Z</th></tr></thead>
+      <tbody id="parts"></tbody>
+    </table>
+    <div class="muted" style="margin-top:6px" data-tr="Ölçüler mm, parçanın dış zarf (bounding box) ölçüleridir. Satıra tıklayarak parçayı gizle/göster." data-en="Dimensions in mm, overall envelope (bounding box) of each part. Click a row to hide/show the part."></div>
+
+    <h2 data-tr="Detaylar" data-en="Details"></h2>
+    <table>
+      <tbody><tr><td data-tr="Birim" data-en="Unit"></td><td class="num">mm</td></tr>
+<tr><td data-tr="Delik çapı" data-en="Hole diameter"></td><td class="num">Ø4,5</td></tr>
+<tr><td data-tr="İç / dış büküm yarıçapı" data-en="Inside / outside bend radius"></td><td class="num">R1 / R2</td></tr>
+<tr><td data-tr="Parça sayısı" data-en="Number of parts"></td><td class="num">4</td></tr>
+<tr><td data-tr="Kaynak dosya" data-en="Source file"></td><td class="num">600x2000x2980.STEP</td></tr></tbody>
+    </table>
+
+    <h2 data-tr="Dosyalar" data-en="Files"></h2>
+    <div class="dl">
+      <a class="btn pri" href="600x2000x2980.STEP" download data-tr="STEP indir" data-en="Download STEP"></a>
+      <a class="btn" href="model.glb" download data-tr="GLB indir" data-en="Download GLB"></a>
+    </div>
+
+    <footer>
+      <div data-tr="Ölçüler 3D modelden otomatik çıkarılmıştır (birim: mm). Ölçüm aracı tessellated model üzerinde çalışır; köşe noktalarına yapışır, düz yüzeylerde sapma ≈ 0.1 mm'dir. Esas alınacak geometri STEP dosyasıdır." data-en="Dimensions were extracted automatically from the 3D model (unit: mm). The measure tool works on the tessellated model and snaps to corners; deviation on flat faces ≈ 0.1 mm. The STEP file is the governing geometry."></div>
+      <div style="margin-top:6px" data-tr="Lütfen ölçüleri kontrol edip onayınızı veya düzeltme notlarınızı iletiniz." data-en="Please check the dimensions and send us your approval or any corrections."></div>
+    </footer>
+  </aside>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const PARTS = [{"name_tr": "Uç kapak (sağ)", "name_en": "End cap (right)", "color": "#d9c7a8", "size": [30, 599, 1898]}, {"name_tr": "Uç kapak (sol)", "name_en": "End cap (left)", "color": "#b9d1bd", "size": [30, 599, 1898]}, {"name_tr": "Gövde paneli 1", "name_en": "Body panel 1", "color": "#c9ced6", "size": [2930, 601, 1067.5]}, {"name_tr": "Gövde paneli 2", "name_en": "Body panel 2", "color": "#b3c2d6", "size": [2930, 601, 834.5]}];          // [{name_tr,name_en,color,size:[x,y,z]}] in GLB node order
+const UP = "z";                // 'y' or 'z' : CAD up axis
+let lang = 'tr';
+
+// ---------- i18n ----------
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-tr]').forEach(el=>{ el.textContent = el.dataset[lang]; });
+  document.getElementById('lang-tr').classList.toggle('on', lang==='tr');
+  document.getElementById('lang-en').classList.toggle('on', lang==='en');
+  renderParts(); updateMeasureBox();
+}
+document.getElementById('lang-tr').onclick=()=>{lang='tr';applyLang();};
+document.getElementById('lang-en').onclick=()=>{lang='en';applyLang();};
+
+// ---------- scene ----------
+const host = document.getElementById('c3d');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+host.appendChild(renderer.domElement);
+const labelR = new CSS2DRenderer();
+labelR.domElement.style.position='absolute'; labelR.domElement.style.inset='0'; labelR.domElement.style.pointerEvents='none';
+host.appendChild(labelR.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f98, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(1,2,1.5); scene.add(sun);
+
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 100000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+
+// CAD (Z-up) -> three (Y-up)
+const world = new THREE.Group(); scene.add(world);
+if (UP==='z') world.rotation.x = -Math.PI/2;
+
+function resize(){
+  const r = host.getBoundingClientRect();
+  renderer.setSize(r.width, r.height); labelR.setSize(r.width, r.height);
+  camera.aspect = r.width/r.height; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+
+let box = new THREE.Box3(), center = new THREE.Vector3(), radius = 1;
+const partMeshes = [], edgeObjs = [];
+const dimGroup = new THREE.Group(); world.add(dimGroup);
+
+new GLTFLoader().load('model.glb', (g)=>{
+  const root = g.scene; world.add(root);
+  let pi = 0;
+  root.traverse(o=>{
+    if (o.isMesh){
+      const p = PARTS[pi] || {}; o.userData.part = pi;
+      o.material = new THREE.MeshStandardMaterial({color: new THREE.Color(p.color||'#c8ccd2'), metalness:.25, roughness:.5,
+        side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+      partMeshes[pi] = o; pi++;
+    }
+    if (o.isLineSegments || o.isLine){ o.material = new THREE.LineBasicMaterial({color:0x1d2228}); edgeObjs.push(o); }
+  });
+  world.updateMatrixWorld(true);
+  box.setFromObject(root); box.getCenter(center); radius = box.getSize(new THREE.Vector3()).length()/2;
+  camera.near = radius/200; camera.far = radius*50; camera.updateProjectionMatrix();
+  buildDims(); setView('iso', false); renderParts();
+  document.getElementById('loading').style.display='none';
+}, undefined, (e)=>{ document.getElementById('loading').textContent='Model yüklenemedi / could not load model'; console.error(e); });
+
+// ---------- views ----------
+const VIEWS = { iso:[1,0.75,1.15], front:[0,0,1], top:[0,1,0.0001], right:[1,0,0] };
+function setView(name, anim=true){
+  const d = new THREE.Vector3(...VIEWS[name]).normalize();
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov/2)) * (camera.aspect<1? 1.35/camera.aspect*0.8 : 1.05);
+  const to = center.clone().add(d.multiplyScalar(dist));
+  if (!anim){ camera.position.copy(to); controls.target.copy(center); controls.update(); return; }
+  const from = camera.position.clone(), t0=performance.now(), tf=controls.target.clone();
+  (function step(){ const k=Math.min(1,(performance.now()-t0)/450), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    camera.position.lerpVectors(from,to,e); controls.target.lerpVectors(tf,center,e); controls.update(); if(k<1) requestAnimationFrame(step); })();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+
+// ---------- overall dimension lines (in CAD coordinates, inside `world`) ----------
+function label(text, cls='dimlabel'){ const d=document.createElement('div'); d.className=cls; d.textContent=text; return new CSS2DObject(d); }
+function dimension(a, b, off, text){
+  // a,b: CAD points on the part; off: CAD offset vector for the dimension line
+  const A=a.clone().add(off), B=b.clone().add(off);
+  const ext = off.clone().normalize().multiplyScalar(radius*0.02);
+  const pts = [a, A.clone().add(ext), b, B.clone().add(ext), A, B];
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const m = new THREE.LineBasicMaterial({color:0xc0392b, depthTest:false, transparent:true});
+  const l = new THREE.LineSegments(g,m); l.renderOrder=10; dimGroup.add(l);
+  // arrow heads
+  const dir = B.clone().sub(A).normalize(), len = radius*0.025;
+  [[A,dir],[B,dir.clone().negate()]].forEach(([p,d])=>{
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(len*0.28, len, 12), new THREE.MeshBasicMaterial({color:0xc0392b, depthTest:false}));
+    cone.position.copy(p).add(d.clone().multiplyScalar(len/2));
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d); cone.renderOrder=10; dimGroup.add(cone);
+  });
+  const lab = label(text); lab.position.copy(A.clone().add(B).multiplyScalar(.5)); dimGroup.add(lab);
+}
+function buildDims(){
+  // bounding box in CAD coords
+  const cb = new THREE.Box3();
+  partMeshes.forEach(m=>{ m.geometry.computeBoundingBox(); cb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrix)); });
+  const mn=cb.min, mx=cb.max, s=cb.getSize(new THREE.Vector3()), o=radius*0.12;
+  const f = v=> (Math.round(v*10)/10).toString().replace(/\.0$/,'') + ' mm';
+  // X along front-bottom edge, Y (depth) along bottom-right edge, Z (height) along front-right edge
+  dimension(new THREE.Vector3(mn.x,mn.y,mn.z), new THREE.Vector3(mx.x,mn.y,mn.z), new THREE.Vector3(0, -o*0.3, -o), f(s.x));
+  dimension(new THREE.Vector3(mx.x,mn.y,mn.z), new THREE.Vector3(mx.x,mx.y,mn.z), new THREE.Vector3(o, 0, -o*0.3), f(s.y));
+  dimension(new THREE.Vector3(mx.x,mx.y,mn.z), new THREE.Vector3(mx.x,mx.y,mx.z), new THREE.Vector3(o*.7, o*.7, 0), f(s.z));
+}
+const tDims = document.getElementById('t-dims');
+tDims.onclick=()=>{ dimGroup.visible=!dimGroup.visible; tDims.classList.toggle('on',dimGroup.visible); };
+const tEdges = document.getElementById('t-edges');
+tEdges.onclick=()=>{ const v=!tEdges.classList.contains('on'); edgeObjs.forEach(e=>e.visible=v); tEdges.classList.toggle('on',v); };
+
+// ---------- parts table ----------
+function renderParts(){
+  const tb=document.getElementById('parts'); if(!tb) return; tb.innerHTML='';
+  PARTS.forEach((p,i)=>{
+    const tr=document.createElement('tr'); tr.className='part'+(partMeshes[i]&&!partMeshes[i].visible?' off':'');
+    const n = lang==='tr'?p.name_tr:p.name_en;
+    tr.innerHTML=`<td><span class="sw" style="background:${p.color}"></span>${n}</td>`+p.size.map(v=>`<td class="num">${v}</td>`).join('');
+    tr.onclick=()=>{ const m=partMeshes[i]; if(!m) return; m.visible=!m.visible; renderParts(); };
+    tr.onmouseenter=()=>{ const m=partMeshes[i]; if(m){ m.material.emissive.setHex(0x0b5cad); m.material.emissiveIntensity=.35; } };
+    tr.onmouseleave=()=>{ const m=partMeshes[i]; if(m){ m.material.emissive.setHex(0x000000); } };
+    tb.appendChild(tr);
+  });
+}
+
+// ---------- measure tool ----------
+const tMeasure=document.getElementById('t-measure'), mbox=document.getElementById('mbox');
+let measuring=false, mpts=[], mobjs=[], last=null;
+const ray=new THREE.Raycaster();
+tMeasure.onclick=()=>{ measuring=!measuring; tMeasure.classList.toggle('on',measuring); clearMeasure(); mbox.style.display=measuring?'block':'none'; updateMeasureBox(); renderer.domElement.style.cursor=measuring?'crosshair':''; };
+function clearMeasure(){ mobjs.forEach(o=>o.parent.remove(o)); mobjs=[]; mpts=[]; last=null; }
+function updateMeasureBox(){
+  if(!measuring) return;
+  if(!last){ mbox.innerHTML = lang==='tr' ? 'Model üzerinde iki noktaya tıklayın.<br><span class="muted">Köşelere otomatik yapışır.</span>' : 'Click two points on the model.<br><span class="muted">Snaps to corners automatically.</span>'; return; }
+  const r=v=>(Math.round(v*10)/10).toFixed(1);
+  mbox.innerHTML = `<div>${lang==='tr'?'Mesafe':'Distance'}: <b>${r(last.d)} mm</b></div>
+    <div class="row"><span>ΔX</span><span>${r(Math.abs(last.dx))}</span></div>
+    <div class="row"><span>ΔY</span><span>${r(Math.abs(last.dy))}</span></div>
+    <div class="row"><span>ΔZ</span><span>${r(Math.abs(last.dz))}</span></div>`;
+}
+let downXY=null;
+renderer.domElement.addEventListener('pointerdown',e=>{ downXY=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!measuring||!downXY) return; if(Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>5) return;
+  const rect=renderer.domElement.getBoundingClientRect();
+  const ndc=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects(partMeshes.filter(m=>m.visible),false)[0]; if(!hit) return;
+  // snap to nearest triangle vertex if within 14 px
+  let p=hit.point.clone();
+  const pos=hit.object.geometry.attributes.position, f=hit.face; let best=14;
+  [f.a,f.b,f.c].forEach(i=>{ const v=new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(hit.object.matrixWorld);
+    const s=v.clone().project(camera); const px=Math.hypot((s.x-ndc.x)*rect.width/2,(s.y-ndc.y)*rect.height/2); if(px<best){best=px;p=v;} });
+  if(mpts.length===2) clearMeasure();
+  mpts.push(p);
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(radius*0.006,16,12), new THREE.MeshBasicMaterial({color:0x0b5cad, depthTest:false}));
+  dot.position.copy(p); dot.renderOrder=11; scene.add(dot); mobjs.push(dot);
+  if(mpts.length===2){
+    const [a,b]=mpts; const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]), new THREE.LineBasicMaterial({color:0x0b5cad, depthTest:false}));
+    l.renderOrder=11; scene.add(l); mobjs.push(l);
+    // deltas in CAD coordinates
+    const inv=new THREE.Matrix4().copy(world.matrixWorld).invert();
+    const ca=a.clone().applyMatrix4(inv), cb=b.clone().applyMatrix4(inv);
+    last={d:a.distanceTo(b), dx:cb.x-ca.x, dy:cb.y-ca.y, dz:cb.z-ca.z};
+    const lab=label((Math.round(last.d*10)/10).toFixed(1)+' mm','mlabel'); lab.position.copy(a.clone().add(b).multiplyScalar(.5)); scene.add(lab); mobjs.push(lab);
+  } else last=null;
+  updateMeasureBox();
+});
+
+// ---------- loop ----------
+renderer.setAnimationLoop(()=>{ controls.update(); renderer.render(scene,camera); labelR.render(scene,camera); });
+applyLang();
+</script>
+</body>
+</html>
