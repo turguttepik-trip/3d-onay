@@ -6,7 +6,7 @@
 <title>600x2000x2980 — 3D Model İnceleme</title>
 <meta name="description" content="600x2000x2980 · 3D model, sac kalınlığı ve ölçüler · müşteri kontrolü için">
 <meta property="og:title" content="600x2000x2980 — 3D Model İnceleme">
-<meta property="og:description" content="Sac kalınlığı 1,0 mm · Dış ölçüler 2932 × 601 × 1902 mm">
+<meta property="og:description" content="Sac kalınlığı 1,0 mm · Dış ölçüler 2932 × 601 × 2135 mm">
 <meta property="og:type" content="website">
 
 <style>
@@ -95,6 +95,7 @@
       <h1>600x2000x2980</h1>
       <div class="sub"><span data-tr="3D model · müşteri kontrolü / onay için" data-en="3D model · for customer review / approval"></span> · <span data-tr="Tarih" data-en="Date"></span> 07.12.2026</div>
     </div>
+    <span class="badge" data-tr="Rev. R1" data-en="Rev. R1"></span>
     <span class="badge" data-tr="Onay bekliyor" data-en="Awaiting approval"></span>
     <div class="spacer"></div>
     <div class="lang"><button id="lang-tr" class="on">TR</button><button id="lang-en">EN</button></div>
@@ -125,7 +126,7 @@
     <div class="kpi">
       <div class="k hl wide"><div class="l" data-tr="Sac kalınlığı" data-en="Sheet thickness"></div><div class="v">1,0<small>mm</small></div></div>
       <div class="k"><div class="l" data-tr="Uzunluk (X)" data-en="Length (X)"></div><div class="v">2932<small>mm</small></div></div>
-      <div class="k"><div class="l" data-tr="Yükseklik (Z)" data-en="Height (Z)"></div><div class="v">1902<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Yükseklik (Z)" data-en="Height (Z)"></div><div class="v">2135<small>mm</small></div></div>
       <div class="k"><div class="l" data-tr="Derinlik (Y)" data-en="Depth (Y)"></div><div class="v">601<small>mm</small></div></div>
       <div class="k"><div class="l" data-tr="İç büküm yarıçapı" data-en="Inside bend radius"></div><div class="v">R1<small>mm</small></div></div>
     </div>
@@ -144,12 +145,12 @@
 <tr><td data-tr="Delik çapı" data-en="Hole diameter"></td><td class="num">Ø4,5</td></tr>
 <tr><td data-tr="İç / dış büküm yarıçapı" data-en="Inside / outside bend radius"></td><td class="num">R1 / R2</td></tr>
 <tr><td data-tr="Parça sayısı" data-en="Number of parts"></td><td class="num">4</td></tr>
-<tr><td data-tr="Kaynak dosya" data-en="Source file"></td><td class="num">600x2000x2980.STEP</td></tr></tbody>
+<tr><td data-tr="Kaynak dosya" data-en="Source file"></td><td class="num">600x2000x2980_R1.STEP</td></tr></tbody>
     </table>
 
     <h2 data-tr="Dosyalar" data-en="Files"></h2>
     <div class="dl">
-      <a class="btn pri" href="600x2000x2980.STEP" download data-tr="STEP indir" data-en="Download STEP"></a>
+      <a class="btn pri" href="600x2000x2980_R1.STEP" download data-tr="STEP indir" data-en="Download STEP"></a>
       <a class="btn" href="model.glb" download data-tr="GLB indir" data-en="Download GLB"></a>
     </div>
 
@@ -173,7 +174,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const PARTS = [{"name_tr": "Uç kapak (sağ)", "name_en": "End cap (right)", "color": "#d9c7a8", "size": [30, 599, 1898]}, {"name_tr": "Uç kapak (sol)", "name_en": "End cap (left)", "color": "#b9d1bd", "size": [30, 599, 1898]}, {"name_tr": "Gövde paneli 1", "name_en": "Body panel 1", "color": "#c9ced6", "size": [2930, 601, 1067.5]}, {"name_tr": "Gövde paneli 2", "name_en": "Body panel 2", "color": "#b3c2d6", "size": [2930, 601, 834.5]}];          // [{name_tr,name_en,color,size:[x,y,z]}] in GLB node order
+const PARTS = [{"name_tr": "Uç kapak (sağ)", "name_en": "End cap (right)", "color": "#d9c7a8", "size": [40, 599, 2131]}, {"name_tr": "Uç kapak (sol)", "name_en": "End cap (left)", "color": "#b9d1bd", "size": [40, 599, 2131]}, {"name_tr": "Gövde paneli 1", "name_en": "Body panel 1", "color": "#c9ced6", "size": [2930, 601, 1067.5]}, {"name_tr": "Gövde paneli 2", "name_en": "Body panel 2", "color": "#b3c2d6", "size": [2930, 601, 1067.5]}];          // [{name_tr,name_en,color,size:[x,y,z]}] in GLB node order
 const UP = "z";                // 'y' or 'z' : CAD up axis
 let lang = 'tr';
 
