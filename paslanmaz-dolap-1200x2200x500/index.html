@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paslanmaz Dolap 1200×2200×500 — 3D Model Onay</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Paslanmaz dolap · AISI 304 · 1,0 mm · 1200 × 2200 × 500 mm · kapak açılma simülasyonu">
+<meta property="og:title" content="Paslanmaz Dolap 1200×2200×500 — 3D Model Onay">
+<meta property="og:description" content="AISI 304 · 1,0 mm sac · Dış ölçüler 1200 × 2200 × 500 mm · M8 pivotlu çift kapak">
+<meta property="og:type" content="website">
+<style>
+
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#15181d; --muted:#5d6570; --line:#e2e5ea;
+    --accent:#0b5cad; --accent-soft:#e7f0fa; --warn:#8a5a00; --warn-soft:#fff5e0; --dim:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:14px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .app{display:grid;grid-template-columns:1fr 360px;grid-template-rows:auto 1fr;height:100vh}
+  header{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:10px 18px;
+    background:var(--panel);border-bottom:1px solid var(--line)}
+  header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.1px}
+  header .sub{color:var(--muted);font-size:12.5px}
+  header .spacer{flex:1}
+  .badge{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .lang button{border:1px solid var(--line);background:#fff;padding:4px 9px;cursor:pointer;font-size:12px}
+  .lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+  .lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .viewer{position:relative;min-height:0;overflow:hidden;background:linear-gradient(180deg,#fbfcfd 0%,#e9ecf0 100%)}
+  #c3d{position:absolute;inset:0}
+  .toolbar{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:5;max-width:calc(100% - 24px)}
+  .toolbar .grp{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .toolbar button{border:0;border-right:1px solid var(--line);background:#fff;padding:7px 11px;cursor:pointer;font-size:12.5px;color:var(--ink)}
+  .toolbar .grp button:last-child{border-right:0}
+  .toolbar button:hover{background:#f2f4f7}
+  .toolbar button.on{background:var(--accent);color:#fff}
+  .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);z-index:5;
+    background:rgba(255,255,255,.85);padding:4px 8px;border-radius:6px}
+  .measure-box{position:absolute;right:12px;bottom:10px;z-index:5;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:8px 12px;font-size:12.5px;min-width:190px;display:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .measure-box b{font-size:16px}
+  .measure-box .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:4}
+
+  .dimlabel{font:600 12.5px/1 "Segoe UI",Roboto,Arial,sans-serif;color:var(--dim);background:rgba(255,255,255,.92);
+    padding:3px 6px;border-radius:4px;border:1px solid rgba(192,57,43,.35);white-space:nowrap;pointer-events:none}
+  .mlabel{font:700 12.5px/1 "Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:var(--accent);padding:4px 7px;border-radius:4px;white-space:nowrap;pointer-events:none}
+
+  aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:16px 18px 24px}
+  aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:20px 0 8px;font-weight:650}
+  aside h2:first-child{margin-top:0}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi .k{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi .k.wide{grid-column:1/3}
+  .kpi .k .l{font-size:12px;color:var(--muted)}
+  .kpi .k .v{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  .kpi .k .v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .kpi .k.hl{border-color:var(--accent);background:var(--accent-soft)}
+  .kpi .k.hl .v{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:12px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.part{cursor:pointer}
+  tr.part:hover td{background:#f5f8fc}
+  tr.part.off td{color:#aab0b8}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+  .note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:9px 11px;font-size:12.5px;margin-top:10px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .dl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px;border:1px solid var(--accent);color:var(--accent);background:#fff}
+  .btn.pri{background:var(--accent);color:#fff}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+
+  @media (max-width: 860px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto}
+    header{grid-column:1}
+    header .sub{display:none}
+    aside{border-left:0;border-top:1px solid var(--line)}
+    .hint{display:none}
+  }
+  @media print{
+    .toolbar,.hint,.lang{display:none}
+    .app{display:block;height:auto}
+    .viewer{height:60vh}
+  }
+
+  .doors{position:absolute;right:12px;top:12px;z-index:6;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;width:268px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:12.5px}
+  .doors .ttl{font-weight:650;font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .doors .row2{display:flex;gap:6px;margin-bottom:8px}
+  .doors .row2 button{flex:1;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:7px;padding:7px 0;font-weight:650;cursor:pointer;font-size:12.5px}
+  .doors .row2 button.pri{background:var(--accent);color:#fff}
+  .doors .row2 button:disabled{opacity:.45;cursor:default}
+  .doors label{display:flex;justify-content:space-between;color:var(--muted);margin-top:4px}
+  .doors label b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .doors input[type=range]{width:100%;margin:2px 0 4px;accent-color:var(--accent)}
+  .doors .steps{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line);padding-top:6px}
+  .doors .steps li{color:var(--muted);padding:2px 0 2px 18px;position:relative}
+  .doors .steps li::before{content:"";position:absolute;left:3px;top:7px;width:8px;height:8px;border-radius:50%;border:1.5px solid #b8bec7}
+  .doors .steps li.act{color:var(--ink);font-weight:600}
+  .doors .steps li.act::before{background:var(--accent);border-color:var(--accent)}
+  .doors .steps li.done::before{background:#9fb8d6;border-color:#9fb8d6}
+  .chip{font-size:11.5px;padding:2px 8px;border-radius:99px;font-weight:600}
+  .chip.lock{background:#e8f5ec;color:#1e7a3c}.chip.unlock{background:var(--warn-soft);color:var(--warn)}
+  .toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#15181d;color:#fff;padding:8px 14px;border-radius:8px;
+    font-size:12.5px;z-index:7;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center}
+  .toast.show{opacity:.92}
+  .pivlabel{font:600 11.5px/1.2 "Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:#1e7a3c;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+  ol.seq{margin:4px 0 0;padding-left:20px}
+  ol.seq li{margin:3px 0}
+  @media (max-width: 860px){ .doors{top:auto;bottom:10px;right:10px;width:230px} .toolbar{max-width:calc(100% - 20px)} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1 data-tr="Paslanmaz Dolap 1200×2200×500" data-en="Stainless Cabinet 1200×2200×500"></h1>
+      <div class="sub"><span data-tr="3D model · müşteri kontrolü / onay için" data-en="3D model · for customer review / approval"></span> · <span data-tr="Tarih" data-en="Date"></span> 09.12.2026</div>
+    </div>
+    <span class="badge">AISI 304</span>
+    <span class="badge" data-tr="Onay bekliyor" data-en="Awaiting approval"></span>
+    <div class="spacer"></div>
+    <div class="lang"><button id="lang-tr" class="on">TR</button><button id="lang-en">EN</button></div>
+  </header>
+
+  <div class="viewer" id="viewer">
+    <div id="c3d"></div>
+    <div class="loading" id="loading" data-tr="Model yükleniyor…" data-en="Loading model…"></div>
+    <div class="toolbar">
+      <div class="grp">
+        <button data-view="iso" data-tr="İzometrik" data-en="Isometric"></button>
+        <button data-view="front" data-tr="Ön" data-en="Front"></button>
+        <button data-view="top" data-tr="Üst" data-en="Top"></button>
+        <button data-view="right" data-tr="Sağ" data-en="Right"></button>
+        <button data-view="pivot" data-tr="Pivot detayı" data-en="Pivot detail"></button>
+      </div>
+      <div class="grp">
+        <button id="t-dims" class="on" data-tr="Ölçüler" data-en="Dimensions"></button>
+        <button id="t-pivot" class="on" data-tr="Pivot ekseni" data-en="Pivot axis"></button>
+        <button id="t-edges" class="on" data-tr="Kenarlar" data-en="Edges"></button>
+        <button id="t-measure" data-tr="Ölçüm aracı" data-en="Measure"></button>
+      </div>
+    </div>
+
+    <div class="doors" id="doors">
+      <div class="ttl"><span data-tr="Kapak hareketi" data-en="Door motion"></span><span class="chip lock" id="lockchip"></span></div>
+      <div class="row2">
+        <button class="pri" id="b-open" data-tr="Aç" data-en="Open"></button>
+        <button id="b-close" data-tr="Kapat" data-en="Close"></button>
+      </div>
+      <label><span data-tr="Sol kapak (kilitli)" data-en="Left door (locking)"></span><b id="vL">0°</b></label>
+      <input type="range" id="sL" min="0" max="120" step="1" value="0">
+      <label><span data-tr="Sağ kapak (bindirmeli)" data-en="Right door (overlap)"></span><b id="vR">0°</b></label>
+      <input type="range" id="sR" min="0" max="120" step="1" value="0">
+      <ul class="steps" id="steps">
+        <li data-tr="1 · Kilit kolu: E-T çubukları çekilir" data-en="1 · Handle: espagnolette rods retract"></li>
+        <li data-tr="2 · Sol kapak açılır" data-en="2 · Left door opens"></li>
+        <li data-tr="3 · Sağ kapak açılır" data-en="3 · Right door opens"></li>
+      </ul>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="hint" id="hint" data-tr="Döndür: sol tık · Kaydır: sağ tık · Yakınlaştır: tekerlek" data-en="Rotate: left drag · Pan: right drag · Zoom: wheel"></div>
+    <div class="measure-box" id="mbox"></div>
+  </div>
+
+  <aside>
+    <h2 data-tr="Özet" data-en="Summary"></h2>
+    <div class="kpi">
+      <div class="k hl wide"><div class="l" data-tr="Malzeme · sac kalınlığı" data-en="Material · sheet thickness"></div><div class="v">AISI 304 · 1,0<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Genişlik" data-en="Width"></div><div class="v">1200<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Yükseklik" data-en="Height"></div><div class="v">2200<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Derinlik" data-en="Depth"></div><div class="v">500<small>mm</small></div></div>
+      <div class="k"><div class="l" data-tr="Kapak açılma (azami)" data-en="Door opening (max.)"></div><div class="v">≈130<small>°</small></div></div>
+    </div>
+
+    <h2 data-tr="Kapak sistemi" data-en="Door system"></h2>
+    <div class="muted" style="color:var(--ink)" data-tr="Menteşe kullanılmamıştır. Her kapak, üst ve alt dönüş flanşından geçen M8 cıvatalar üzerinde döner (toplam 4 adet, kapak başına 2). Cıvatalar dikey dönme eksenini oluşturur; kilitli somun (ISO 7720) bağlantının gevşemesini önler." data-en="No hinges are used. Each door pivots on M8 bolts passing through its top and bottom return flanges (4 in total, 2 per door). The bolts form the vertical pivot axis; prevailing-torque nuts (ISO 7720) keep the joint from loosening."></div>
+    <table style="margin-top:8px">
+      <tbody>
+        <tr><td data-tr="Pivot elemanı" data-en="Pivot element"></td><td class="num">4× ISO 4762 M8×16</td></tr>
+        <tr><td data-tr="Somun / pul" data-en="Nut / washer"></td><td class="num">4× ISO 7720 M8 · 10× ISO 7091 Ø8</td></tr>
+        <tr><td data-tr="Pivot delik çapı (sac)" data-en="Pivot hole dia. (sheet)"></td><td class="num">Ø8,4</td></tr>
+        <tr><td data-tr="Eksen konumu (yan kenardan / ön yüzden)" data-en="Axis position (from side edge / front face)"></td><td class="num">78,4 / 14</td></tr>
+        <tr><td data-tr="Kilit" data-en="Lock"></td><td class="num" data-tr="Kilit kolu + E-T çubuk (üst/alt)" data-en="Handle + espagnolette rods (top/bottom)"></td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b data-tr="Açma / kapama sırası" data-en="Opening / closing sequence"></b>
+      <ol class="seq">
+        <li data-tr="Kilit kolu çevrilir, E-T çubukları üst ve alt kapamadan çıkar." data-en="Turn the handle; the espagnolette rods disengage from the top and bottom covers."></li>
+        <li data-tr="Önce sol kapak açılır (sağ kapağın bindirmesi sol kapağın arkasındadır)." data-en="Open the left door first (the right door's overlap lip sits behind it)."></li>
+        <li data-tr="Sonra sağ kapak açılır. Kapatırken sıra terstir: önce sağ, sonra sol, en son kilit." data-en="Then open the right door. Closing is the reverse: right, then left, then lock."></li>
+      </ol>
+    </div>
+
+    <h2 data-tr="Parçalar" data-en="Parts"></h2>
+    <table>
+      <thead><tr><th data-tr="Parça" data-en="Part"></th><th class="num" data-tr="G" data-en="W"></th><th class="num" data-tr="Y" data-en="H"></th><th class="num" data-tr="D" data-en="D"></th></tr></thead>
+      <tbody id="parts"></tbody>
+    </table>
+    <div class="muted" style="margin-top:6px" data-tr="Ölçüler mm, parçanın dış zarf (bounding box) ölçüleridir. Satıra tıklayarak parçayı gizle/göster." data-en="Dimensions in mm, overall envelope (bounding box) of each part. Click a row to hide/show the part."></div>
+
+    <h2 data-tr="Detaylar" data-en="Details"></h2>
+    <table>
+      <tbody>
+        <tr><td data-tr="Malzeme" data-en="Material"></td><td class="num">AISI 304 (1.4301)</td></tr>
+        <tr><td data-tr="Sac kalınlığı" data-en="Sheet thickness"></td><td class="num">1,0 mm</td></tr>
+        <tr><td data-tr="Dış ölçüler (G × Y × D)" data-en="Overall (W × H × D)"></td><td class="num">1200 × 2200 × 500</td></tr>
+        <tr><td data-tr="Kasa iç açıklığı (G × Y)" data-en="Frame clear opening (W × H)"></td><td class="num">1140 × 1850</td></tr>
+        <tr><td data-tr="Kapak yaprağı yüksekliği" data-en="Door leaf height"></td><td class="num">1885</td></tr>
+        <tr><td data-tr="Kapaklar arası boşluk (ön yüz)" data-en="Gap between doors (front)"></td><td class="num">2</td></tr>
+        <tr><td data-tr="Tahmini sac ağırlığı" data-en="Estimated sheet-metal weight"></td><td class="num">≈ 55 kg</td></tr>
+        <tr><td data-tr="Kapak ağırlığı (her biri)" data-en="Door weight (each)"></td><td class="num">≈ 10 kg</td></tr>
+      </tbody>
+    </table>
+    <div class="muted" style="margin-top:6px" data-tr="Ağırlıklar model hacminden hesaplanmış teorik değerlerdir (ρ = 7,93 g/cm³); kilit ve bağlantı elemanları hariç." data-en="Weights are theoretical values from the model volume (ρ = 7.93 g/cm³), excluding lock and fasteners."></div>
+
+    <h2 data-tr="Dosyalar" data-en="Files"></h2>
+    <div class="dl">
+      <a class="btn" href="model.glb" download data-tr="3D model indir (GLB)" data-en="Download 3D model (GLB)"></a>
+    </div>
+
+    <footer>
+      <div data-tr="Ölçüler 3D CAD modelinden alınmıştır (birim: mm). Kapak hareketi, cıvata eksenleri etrafında gerçek model geometrisiyle simüle edilmiştir; azami açılma açısı çarpışma kontrolüyle belirlenmiştir. Ölçüm aracı görselleştirme modeli üzerinde çalışır (sapma ≈ 0,1 mm)." data-en="Dimensions are taken from the 3D CAD model (unit: mm). Door motion is simulated about the bolt axes using the actual model geometry; the maximum opening angle was determined by a collision check. The measure tool works on the visualisation model (deviation ≈ 0.1 mm)."></div>
+      <div style="margin-top:6px" data-tr="Lütfen ölçüleri ve kapak açılma şeklini kontrol edip onayınızı veya düzeltme notlarınızı iletiniz." data-en="Please check the dimensions and door operation and send us your approval or any corrections."></div>
+    </footer>
+  </aside>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---- model data (mm, CAD: Y up, front face at z = 0) ----
+const PIVOT_L = {x:78.4, z:-14.0}, PIVOT_R = {x:1121.6, z:-14.0};
+const MAX_ANGLE = 120;        // animation limit (collision-free up to ~130°)
+const R_NEEDS_L = 30;         // right door may move only when left ≥ this (collision check: ≥20° needed)
+const ROD_STROKE = 25;        // espagnolette rod retraction, mm
+const PARTS = [
+  {key:'SOL_DIKME',  tr:'Sol dikme',            en:'Left post',          color:'#d3d6da', size:[30,2200,500]},
+  {key:'SAG_DIKME',  tr:'Sağ dikme',            en:'Right post',         color:'#d3d6da', size:[30,2200,500]},
+  {key:'UST_KAPAMA', tr:'Üst kapama',           en:'Top cover',          color:'#cfd3d8', size:[1140,270,500]},
+  {key:'ALT_KAPAMA', tr:'Alt kapama',           en:'Bottom cover',       color:'#cfd3d8', size:[1140,80,500]},
+  {key:'SOL_KAPAK',  tr:'Sol kapak',            en:'Left door',          color:'#dfe2e6', size:[576,1885,32]},
+  {key:'SAG_KAPAK',  tr:'Sağ kapak (erkek bindirmeli)', en:'Right door (overlap lip)', color:'#dfe2e6', size:[595,1885,32]},
+  {key:'KILIT_KOLU', tr:'Kilit kolu',           en:'Lock handle',        color:'#2f343b', size:[71,246,66]},
+  {key:'ET_CUBUK',   tr:'E-T kilit çubukları (2)', en:'Espagnolette rods (2)', color:'#8e959e', size:[11,'982 / 697',56]},
+  {key:'fast__',     tr:'M8 pivot bağlantı elemanları', en:'M8 pivot fasteners', color:'#7d838b', size:['–','–','–']},
+];
+let lang = 'tr';
+const T = (tr,en)=> lang==='tr'?tr:en;
+
+// ---------- i18n ----------
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-tr]').forEach(el=>{ el.textContent = el.dataset[lang]; });
+  document.getElementById('lang-tr').classList.toggle('on', lang==='tr');
+  document.getElementById('lang-en').classList.toggle('on', lang==='en');
+  document.title = T('Paslanmaz Dolap 1200×2200×500 — 3D Model Onay','Stainless Cabinet 1200×2200×500 — 3D Model Approval');
+  renderParts(); updateMeasureBox(); updateDoorUI(); pivLabels.forEach(l=>l.element.textContent=T('Pivot ekseni · 2× M8','Pivot axis · 2× M8'));
+}
+document.getElementById('lang-tr').onclick=()=>{lang='tr';applyLang();};
+document.getElementById('lang-en').onclick=()=>{lang='en';applyLang();};
+
+// ---------- scene ----------
+const host = document.getElementById('c3d');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+host.appendChild(renderer.domElement);
+const labelR = new CSS2DRenderer();
+labelR.domElement.style.position='absolute'; labelR.domElement.style.inset='0'; labelR.domElement.style.pointerEvents='none';
+host.appendChild(labelR.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f98, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(1,2,1.5); scene.add(sun);
+
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 100000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+
+const world = new THREE.Group(); scene.add(world);    // CAD is already Y-up
+
+function resize(){
+  const r = host.getBoundingClientRect();
+  renderer.setSize(r.width, r.height); labelR.setSize(r.width, r.height);
+  camera.aspect = r.width/r.height; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+
+let box = new THREE.Box3(), center = new THREE.Vector3(), radius = 1;
+const meshes = [], edgeObjs = [];
+const dimGroup = new THREE.Group(); world.add(dimGroup);
+const pivGroup = new THREE.Group(); world.add(pivGroup);
+const pivLabels = [];
+const pivotL = new THREE.Group(), pivotR = new THREE.Group();
+pivotL.position.set(PIVOT_L.x,0,PIVOT_L.z); pivotR.position.set(PIVOT_R.x,0,PIVOT_R.z);
+world.add(pivotL, pivotR);
+const rods = {lo:null, hi:null};
+
+function matFor(name){
+  const p = PARTS.find(p=>name.includes(p.key)) || {color:'#c8ccd2'};
+  const dark = /KILIT|fast__/.test(name);
+  return new THREE.MeshStandardMaterial({color:new THREE.Color(p.color), metalness: dark?.35:.6, roughness: dark?.45:.32,
+    side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+}
+
+new GLTFLoader().load('model.glb', (g)=>{
+  const list=[]; g.scene.traverse(o=>{ if(o.isMesh) list.push(o); });
+  world.add(g.scene); world.updateMatrixWorld(true);
+  list.forEach(o=>{
+    const n = o.name || o.parent.name;
+    o.geometry.computeVertexNormals();
+    o.material = matFor(n); o.userData.name = n;
+    if(!/fast__/.test(n)){
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, /KILIT|CUBUK/.test(n)?40:28),
+        new THREE.LineBasicMaterial({color:0x2a3038, transparent:true, opacity:.55}));
+      o.add(e); edgeObjs.push(e);
+    }
+    if (/^doorL|^handle|^rod/.test(n)) pivotL.attach(o);
+    else if (/^doorR/.test(n)) pivotR.attach(o);
+    if (/^rod1/.test(n)) { rods.lo=o; o.userData.y0=o.position.y; }
+    if (/^rod2/.test(n)) { rods.hi=o; o.userData.y0=o.position.y; }
+    meshes.push(o);
+  });
+  world.updateMatrixWorld(true);
+  box.setFromObject(world); box.getCenter(center); radius = box.getSize(new THREE.Vector3()).length()/2;
+  camera.near = radius/400; camera.far = radius*50; camera.updateProjectionMatrix();
+  buildDims(); buildPivots(); setView('iso', false); renderParts(); applyState();
+  document.getElementById('loading').style.display='none';
+}, undefined, (e)=>{ document.getElementById('loading').textContent='Model yüklenemedi / could not load model'; console.error(e); });
+
+// ---------- views ----------
+const VIEWS = { iso:[1,0.6,1.6], front:[0,0,1], top:[0,1,0.0001], right:[1,0,0] };
+function tween(toPos, toTarget){
+  const from = camera.position.clone(), t0=performance.now(), tf=controls.target.clone();
+  (function step(){ const k=Math.min(1,(performance.now()-t0)/500), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    camera.position.lerpVectors(from,toPos,e); controls.target.lerpVectors(tf,toTarget,e); controls.update(); if(k<1) requestAnimationFrame(step); })();
+}
+let pivotMode=false;
+function hiFast(on){ pivotMode=on; meshes.filter(m=>/fast__/.test(m.userData.name)).forEach(m=>{ m.material.emissive.setHex(on?0x1e9a4c:0); m.material.emissiveIntensity=on?.9:0; }); }
+function setView(name, smooth=true){
+  if (name==='pivot'){
+    const tgt = new THREE.Vector3(PIVOT_L.x+10, 70, PIVOT_L.z);
+    const pos = tgt.clone().add(new THREE.Vector3(260,290,-160));
+    dimGroup.visible=false; tDims.classList.remove('on'); pivGroup.visible=false; tPiv.classList.remove('on'); hiFast(true);
+    if(state.L<60 && !anim) runSeq('open');
+    return tween(pos, tgt);
+  }
+  if(smooth && pivotMode){ dimGroup.visible=true; tDims.classList.add('on'); pivGroup.visible=true; tPiv.classList.add('on'); hiFast(false); }
+  const d = new THREE.Vector3(...VIEWS[name]).normalize();
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov/2)) * (camera.aspect<1? 1.35/camera.aspect*0.8 : 1.12);
+  const to = center.clone().add(d.multiplyScalar(dist));
+  if (!smooth){ camera.position.copy(to); controls.target.copy(center); controls.update(); return; }
+  tween(to, center.clone());
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+
+// ---------- dimensions ----------
+function label(text, cls='dimlabel'){ const d=document.createElement('div'); d.className=cls; d.textContent=text; return new CSS2DObject(d); }
+function dimension(a, b, off, text, col=0xc0392b){
+  const A=a.clone().add(off), B=b.clone().add(off);
+  const ext = off.clone().normalize().multiplyScalar(25);
+  const g = new THREE.BufferGeometry().setFromPoints([a, A.clone().add(ext), b, B.clone().add(ext), A, B]);
+  const l = new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col, depthTest:false, transparent:true})); l.renderOrder=10; dimGroup.add(l);
+  const dir = B.clone().sub(A).normalize(), len = 45;
+  [[A,dir],[B,dir.clone().negate()]].forEach(([p,d])=>{
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(len*0.26, len, 12), new THREE.MeshBasicMaterial({color:col, depthTest:false, transparent:true}));
+    cone.position.copy(p).add(d.clone().multiplyScalar(len/2));
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d); cone.renderOrder=10; dimGroup.add(cone);
+  });
+  const lab = label(text); lab.position.copy(A.clone().add(B).multiplyScalar(.5)); dimGroup.add(lab);
+}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function buildDims(){
+  dimension(V(0,0,0),    V(1200,0,0),    V(0,-140,0), '1200 mm');          // width, front bottom
+  dimension(V(0,0,0),    V(0,2200,0),    V(-160,0,0), '2200 mm');          // height, front left
+  dimension(V(1200,0,0), V(1200,0,-500), V(0,-140,0), '500 mm');           // depth, right bottom
+  dimension(V(30,2060,2),V(1170,2060,2), V(0,0,0), '1140 mm', 0x7a4fb5);   // clear opening W (drawn on top cover)
+  dimension(V(1260,80,-30), V(1260,1930,-30), V(0,0,0), '1850 mm', 0x7a4fb5); // clear opening H
+}
+function buildPivots(){
+  [PIVOT_L, PIVOT_R].forEach((p,i)=>{
+    const g = new THREE.BufferGeometry().setFromPoints([V(p.x,-60,p.z), V(p.x,2260,p.z)]);
+    const l = new THREE.Line(g, new THREE.LineDashedMaterial({color:0x1e7a3c, dashSize:40, gapSize:22, depthTest:false, transparent:true}));
+    l.computeLineDistances(); l.renderOrder=9; pivGroup.add(l);
+    [62,1950].forEach(y=>{
+      const r = new THREE.Mesh(new THREE.TorusGeometry(16,2.2,8,32), new THREE.MeshBasicMaterial({color:0x1e7a3c, depthTest:false, transparent:true, opacity:.9}));
+      r.rotation.x=Math.PI/2; r.position.set(p.x,y,p.z); r.renderOrder=9; pivGroup.add(r);
+    });
+    const lab = label(T('Pivot ekseni · 2× M8','Pivot axis · 2× M8'),'pivlabel'); lab.position.set(p.x, -230, p.z); pivGroup.add(lab); pivLabels.push(lab);
+  });
+}
+const tDims = document.getElementById('t-dims');
+tDims.onclick=()=>{ dimGroup.visible=!dimGroup.visible; tDims.classList.toggle('on',dimGroup.visible); };
+const tPiv = document.getElementById('t-pivot');
+tPiv.onclick=()=>{ pivGroup.visible=!pivGroup.visible; tPiv.classList.toggle('on',pivGroup.visible); };
+const tEdges = document.getElementById('t-edges');
+tEdges.onclick=()=>{ const v=!tEdges.classList.contains('on'); edgeObjs.forEach(e=>e.visible=v); tEdges.classList.toggle('on',v); };
+
+// ---------- parts table ----------
+const hidden = new Set();
+function partMeshes(p){ return meshes.filter(m=>m.userData.name.includes(p.key)); }
+function renderParts(){
+  const tb=document.getElementById('parts'); if(!tb) return; tb.innerHTML='';
+  PARTS.forEach(p=>{
+    const tr=document.createElement('tr'); tr.className='part'+(hidden.has(p.key)?' off':'');
+    tr.innerHTML=`<td><span class="sw" style="background:${p.color}"></span>${T(p.tr,p.en)}</td>`+p.size.map(v=>`<td class="num">${v}</td>`).join('');
+    tr.onclick=()=>{ hidden.has(p.key)?hidden.delete(p.key):hidden.add(p.key); partMeshes(p).forEach(m=>m.visible=!hidden.has(p.key)); renderParts(); };
+    tr.onmouseenter=()=>partMeshes(p).forEach(m=>{ m.material.emissive.setHex(0x0b5cad); m.material.emissiveIntensity=.35; });
+    tr.onmouseleave=()=>partMeshes(p).forEach(m=>m.material.emissive.setHex(0x000000));
+    tb.appendChild(tr);
+  });
+}
+
+// ---------- door kinematics ----------
+// state: lock 1 = rods engaged, 0 = retracted; L/R door angles in degrees (0 = closed)
+const state = {lock:1, L:0, R:0};
+let anim = null, phase = -1, phaseDone = [];
+function applyState(){
+  pivotL.rotation.y = -THREE.MathUtils.degToRad(state.L);   // left door swings out (+z) about its pivot
+  pivotR.rotation.y =  THREE.MathUtils.degToRad(state.R);
+  const s = (1-state.lock)*ROD_STROKE;
+  if(rods.lo) rods.lo.position.y = rods.lo.userData.y0 + s;  // bottom rod moves up
+  if(rods.hi) rods.hi.position.y = rods.hi.userData.y0 - s;  // top rod moves down
+  updateDoorUI();
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('show'),2600); }
+const sL=document.getElementById('sL'), sR=document.getElementById('sR');
+function updateDoorUI(){
+  sL.value=state.L; sR.value=state.R;
+  document.getElementById('vL').textContent=Math.round(state.L)+'°';
+  document.getElementById('vR').textContent=Math.round(state.R)+'°';
+  const c=document.getElementById('lockchip');
+  const locked = state.lock>0.5;
+  c.className='chip '+(locked?'lock':'unlock'); c.textContent = locked? T('Kilitli','Locked') : T('Kilit açık','Unlocked');
+  const lis=[...document.querySelectorAll('#steps li')];
+  const done=[state.lock<0.02, state.L>=MAX_ANGLE-0.5, state.R>=MAX_ANGLE-0.5];
+  lis.forEach((li,i)=>{ li.classList.toggle('act', phase===i); li.classList.toggle('done', phase!==i && done[i]); });
+}
+// sequence: list of [prop, target, durationMs, stepIndex]
+function runSeq(dir){
+  const seq = dir==='open'
+    ? [['lock',0,700,0],['L',MAX_ANGLE,1700,1],['R',MAX_ANGLE,1700,2]]
+    : [['R',0,1500,2],['L',0,1500,1],['lock',1,700,0]];
+  const steps = seq.filter(([k,v])=>state[k]!==v);
+  if(!steps.length) return;
+  if (anim) cancelAnimationFrame(anim);
+  let i=0, t0=performance.now(), from=state[steps[0][0]];
+  (function tick(now){
+    const [k,v,d,ph]=steps[i]; phase=ph;
+    const u=Math.min(1,(now-t0)/d), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    state[k]=from+(v-from)*e; applyState();
+    if(u>=1){ i++; if(i>=steps.length){ anim=null; phase=-1; updateDoorUI(); return; } t0=now; from=state[steps[i][0]]; }
+    anim=requestAnimationFrame(tick);
+  })(performance.now());
+}
+document.getElementById('b-open').onclick=()=>runSeq('open');
+document.getElementById('b-close').onclick=()=>runSeq('close');
+
+sL.oninput=()=>{
+  if(anim){cancelAnimationFrame(anim);anim=null;phase=-1;}
+  let v=+sL.value;
+  if(state.R>0 && v<R_NEEDS_L){ v=R_NEEDS_L; toast(T('Önce sağ kapağı kapatın — sağ kapağın bindirmesi sol kapağın arkasına girer.','Close the right door first — its overlap lip goes behind the left door.')); }
+  state.lock = v>0 ? 0 : state.lock;   // handle is turned automatically when the left door is moved
+  state.L=v; applyState();
+};
+sR.oninput=()=>{
+  if(anim){cancelAnimationFrame(anim);anim=null;phase=-1;}
+  let v=+sR.value;
+  if(state.L<R_NEEDS_L && v>0){ v=0; toast(T('Önce sol kapağı açın — sağ kapak, sol kapak kapalıyken açılamaz.','Open the left door first — the right door cannot open while the left one is closed.')); }
+  state.R=v; applyState();
+};
+sL.onchange=()=>{ if(state.L===0 && state.R===0){ runSeq('close'); } };
+
+// ---------- measure tool ----------
+const tMeasure=document.getElementById('t-measure'), mbox=document.getElementById('mbox');
+let measuring=false, mpts=[], mobjs=[], last=null;
+const ray=new THREE.Raycaster();
+tMeasure.onclick=()=>{ measuring=!measuring; tMeasure.classList.toggle('on',measuring); clearMeasure(); mbox.style.display=measuring?'block':'none'; updateMeasureBox(); renderer.domElement.style.cursor=measuring?'crosshair':''; };
+function clearMeasure(){ mobjs.forEach(o=>o.parent.remove(o)); mobjs=[]; mpts=[]; last=null; }
+function updateMeasureBox(){
+  if(!measuring) return;
+  if(!last){ mbox.innerHTML = T('Model üzerinde iki noktaya tıklayın.<br><span class="muted">Köşelere otomatik yapışır.</span>','Click two points on the model.<br><span class="muted">Snaps to corners automatically.</span>'); return; }
+  const r=v=>(Math.round(v*10)/10).toFixed(1);
+  mbox.innerHTML = `<div>${T('Mesafe','Distance')}: <b>${r(last.d)} mm</b></div>
+    <div class="row"><span>ΔX</span><span>${r(Math.abs(last.dx))}</span></div>
+    <div class="row"><span>ΔY</span><span>${r(Math.abs(last.dy))}</span></div>
+    <div class="row"><span>ΔZ</span><span>${r(Math.abs(last.dz))}</span></div>`;
+}
+let downXY=null;
+renderer.domElement.addEventListener('pointerdown',e=>{ downXY=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!measuring||!downXY) return; if(Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>5) return;
+  const rect=renderer.domElement.getBoundingClientRect();
+  const ndc=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0]; if(!hit) return;
+  let p=hit.point.clone();
+  const pos=hit.object.geometry.attributes.position, f=hit.face; let best=14;
+  [f.a,f.b,f.c].forEach(i=>{ const v=new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(hit.object.matrixWorld);
+    const s=v.clone().project(camera); const px=Math.hypot((s.x-ndc.x)*rect.width/2,(s.y-ndc.y)*rect.height/2); if(px<best){best=px;p=v;} });
+  if(mpts.length===2) clearMeasure();
+  mpts.push(p);
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(radius*0.005,16,12), new THREE.MeshBasicMaterial({color:0x0b5cad, depthTest:false}));
+  dot.position.copy(p); dot.renderOrder=11; scene.add(dot); mobjs.push(dot);
+  if(mpts.length===2){
+    const [a,b]=mpts; const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]), new THREE.LineBasicMaterial({color:0x0b5cad, depthTest:false}));
+    l.renderOrder=11; scene.add(l); mobjs.push(l);
+    last={d:a.distanceTo(b), dx:b.x-a.x, dy:b.y-a.y, dz:b.z-a.z};
+    const lab=label((Math.round(last.d*10)/10).toFixed(1)+' mm','mlabel'); lab.position.copy(a.clone().add(b).multiplyScalar(.5)); scene.add(lab); mobjs.push(lab);
+  } else last=null;
+  updateMeasureBox();
+});
+
+// ---------- loop ----------
+renderer.setAnimationLoop(()=>{ controls.update(); renderer.render(scene,camera); labelR.render(scene,camera); });
+applyLang();
+</script>
+</body>
+</html>
